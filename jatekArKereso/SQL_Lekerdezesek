@@ -1,0 +1,54 @@
+Akciós játékok neve, boltja:
+
+SELECT j.nev AS akciósjátek, b.nev AS bolt, a.alapAr, a.aktualisAr
+FROM Ajanlat a
+INNER JOIN Jatekok j ON a.jatekID = j.jatekID
+INNER JOIN Bolt b ON a.boltID = b.boltID
+WHERE a.aktualisAr < a.alapAr
+
+-------------------------------------------------
+
+Minden játék legolcsóbb ajánlata:
+
+SELECT j.nev, MIN(a.aktualisAr) AS legolcsobb_ar, a.penznem
+FROM Jatekok j
+INNER JOIN Ajanlat a ON j.jatekID = a.jatekID
+GROUP BY j.nev, a.penznem
+
+-------------------------------------------------
+
+Legolcsóbb ajánlat:
+
+SELECT DISTINCT j.nev AS jatek , b.nev AS bolt, a.aktualisAr, a.penznem
+FROM Ajanlat a
+INNER JOIN Jatekok j ON a.jatekID = j.jatekID
+INNER JOIN Bolt b ON a.boltID = b.boltID
+WHERE a.aktualisAr = (
+    SELECT MIN(aktualisAr) 
+    FROM Ajanlat
+)
+
+-------------------------------------------------
+
+Cyberpunk 2077 ártörténete
+
+SELECT DISTINCT b.nev AS bolt, t.ar, t.idopont
+FROM ArTortenet t
+INNER JOIN Ajanlat a ON t.ajanlatID = a.ajanlatID
+INNER JOIN Bolt b ON a.boltID = b.boltID
+INNER JOIN Jatekok j ON a.jatekID = j.jatekID
+WHERE j.nev = 'Cyberpunk 2077'
+ORDER BY t.idopont DESC
+
+------------------------------------------------
+
+Átlagárnál olcsóbb ajánlatok:
+
+SELECT DISTINCT j.nev AS jatek, b.nev AS bolt, a.aktualisAr, a.penznem
+FROM Ajanlat a
+INNER JOIN Jatekok j ON a.jatekID = j.jatekID
+INNER JOIN Bolt b ON a.boltID = b.boltID
+WHERE a.aktualisAr < (
+    SELECT AVG(aktualisAr)
+    FROM Ajanlat
+)
