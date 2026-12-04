@@ -1,0 +1,31 @@
+CREATE TABLE Jatekok (
+    jatekID NUMBER PRIMARY KEY,
+    nev VARCHAR2(150) NOT NULL,
+    mufaj VARCHAR2(50),
+    megjelenesiDatum DATE
+);
+
+CREATE TABLE Bolt (
+    boltID NUMBER PRIMARY KEY,
+    nev VARCHAR2(100) NOT NULL,
+    url VARCHAR2(255)
+);
+
+CREATE TABLE Ajanlat (
+    ajanlatID NUMBER PRIMARY KEY,
+    penznem VARCHAR2(3) DEFAULT 'EUR',
+    alapAr NUMBER(10, 2) NOT NULL,
+    aktualisAr NUMBER(10, 2) NOT NULL,
+    jatekID NUMBER NOT NULL,
+    boltID NUMBER NOT NULL,
+    FOREIGN KEY (jatekID) REFERENCES Jatekok(jatekID),
+    FOREIGN KEY (boltID) REFERENCES Bolt(boltID)
+);
+
+CREATE TABLE ArTortenet (
+    tortenetID NUMBER PRIMARY KEY,
+    ar NUMBER(10, 2) NOT NULL,
+    idopont TIMESTAMP,
+    ajanlatID NUMBER NOT NULL,
+    FOREIGN KEY (ajanlatID) REFERENCES Ajanlat(ajanlatID)
+);
